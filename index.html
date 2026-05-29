@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التنبؤ العكسي ومنع السقوط المالي | المنظومة الحديثة للإدارة المالية</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #0f2040;
+    --navy-light: #163055;
+    --gold: #c9a84c;
+    --gold-light: #e8c875;
+    --gold-pale: #f5e4b0;
+    --cream: #f9f5ec;
+    --cream-dark: #ede8da;
+    --text-dark: #1a1a2e;
+    --text-mid: #2d3a50;
+    --text-light: #5a6a82;
+    --accent-red: #c0392b;
+    --accent-green: #1a6b3c;
+    --white: #ffffff;
+    --shadow-gold: 0 4px 24px rgba(201,168,76,0.18);
+    --shadow-navy: 0 8px 40px rgba(10,22,40,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.85;
+    font-size: 16px;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #1a2e55 100%);
+    color: var(--white);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 80% 50%, rgba(201,168,76,0.12) 0%, transparent 70%),
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 60px,
+        rgba(201,168,76,0.025) 60px,
+        rgba(201,168,76,0.025) 61px
+      );
+    pointer-events: none;
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 56px 32px 48px;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .journal-badge {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    color: var(--navy);
+    font-family: 'Amiri', serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 6px 18px;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  header h1 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+
+  header h1 span {
+    color: var(--gold-light);
+  }
+
+  .header-subtitle {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.72);
+    max-width: 640px;
+    margin-bottom: 28px;
+  }
+
+  .header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .meta-chip {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.6);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .meta-chip::before {
+    content: '◆';
+    color: var(--gold);
+    font-size: 0.6rem;
+  }
+
+  .header-seal {
+    width: 120px;
+    height: 120px;
+    border: 2px solid rgba(201,168,76,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 16px;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .header-seal::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 50%;
+  }
+
+  .seal-icon { font-size: 2rem; margin-bottom: 4px; }
+  .seal-text { font-size: 0.6rem; color: var(--gold-light); line-height: 1.3; font-weight: 600; }
+
+  /* ─── NAV BAR ─── */
+  nav.toc-bar {
+    background: var(--navy-mid);
+    border-bottom: 2px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .toc-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .toc-inner::-webkit-scrollbar { display: none; }
+
+  .toc-inner a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 13px 18px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    margin-bottom: -2px;
+  }
+
+  .toc-inner a:hover {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 56px 24px 64px;
+  }
+
+  /* ─── ABSTRACT BOX ─── */
+  .abstract-box {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 40px 48px;
+    margin-bottom: 56px;
+    position: relative;
+    overflow: hidden;
+    border-right: 5px solid var(--gold);
+  }
+
+  .abstract-box::after {
+    content: '"';
+    font-family: 'Amiri', serif;
+    font-size: 14rem;
+    color: rgba(201,168,76,0.07);
+    position: absolute;
+    left: 20px;
+    top: -30px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .abstract-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .abstract-box p {
+    font-family: 'Amiri', serif;
+    font-size: 1.12rem;
+    line-height: 2;
+    color: rgba(255,255,255,0.88);
+  }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+
+  .section-number {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    color: var(--navy);
+    font-family: 'Amiri', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-gold);
+  }
+
+  .section-title-block h2 {
+    font-family: 'Amiri', serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+
+  .section-title-block p {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+
+  section.research-section {
+    margin-bottom: 60px;
+  }
+
+  /* ─── PROSE ─── */
+  .prose {
+    font-size: 1.03rem;
+    color: var(--text-mid);
+    line-height: 1.95;
+    margin-bottom: 24px;
+  }
+
+  .prose strong {
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  /* ─── DEFINITION CARDS ─── */
+  .def-card {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: 6px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    border-right: 4px solid var(--gold);
+    box-shadow: 0 2px 12px rgba(10,22,40,0.06);
+  }
+
+  .def-card h4 {
+    font-family: 'Amiri', serif;
+    font-size: 1.15rem;
+    color: var(--navy);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .def-card h4 .tag {
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: var(--navy);
+    color: var(--gold-light);
+    padding: 3px 10px;
+    border-radius: 2px;
+  }
+
+  /* ─── STAGES ─── */
+  .stages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 28px 0;
+  }
+
+  .stage-card {
+    background: var(--white);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(10,22,40,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .stage-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(10,22,40,0.14);
+  }
+
+  .stage-header {
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .stage-card:nth-child(1) .stage-header { background: linear-gradient(135deg, #1a6b3c, #2d9e5a); }
+  .stage-card:nth-child(2) .stage-header { background: linear-gradient(135deg, #c0932b, #e8b84a); }
+  .stage-card:nth-child(3) .stage-header { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+
+  .stage-icon { font-size: 1.6rem; }
+
+  .stage-header h4 {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .stage-header .stage-label {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.75);
+    margin-top: 2px;
+  }
+
+  .stage-body { padding: 20px 22px; }
+
+  .stage-body p {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+  }
+
+  /* ─── LAW BOXES ─── */
+  .law-box {
+    background: linear-gradient(135deg, #f0ead8 0%, #f9f5ec 100%);
+    border: 1px solid #d5c89a;
+    border-radius: 6px;
+    padding: 24px 28px;
+    margin: 20px 0;
+    position: relative;
+  }
+
+  .law-box::before {
+    content: '⚖';
+    position: absolute;
+    top: -12px;
+    right: 24px;
+    background: var(--gold);
+    color: var(--navy);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  .law-box .law-title {
+    font-family: 'Amiri', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .law-box p {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.85;
+  }
+
+  /* ─── FORMULA BLOCK ─── */
+  .formula-block {
+    background: var(--navy);
+    border-radius: 6px;
+    padding: 28px 36px;
+    margin: 24px 0;
+    color: var(--white);
+    font-family: 'Amiri', serif;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .formula-block::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.15) 0%, transparent 65%);
+  }
+
+  .formula-label {
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .formula-eq {
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    font-weight: 700;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .formula-vars {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.65);
+    position: relative;
+    z-index: 1;
+    line-height: 1.9;
+  }
+
+  /* ─── STEPS TIMELINE ─── */
+  .steps-timeline {
+    position: relative;
+    padding-right: 32px;
+    margin: 28px 0;
+  }
+
+  .steps-timeline::before {
+    content: '';
+    position: absolute;
+    right: 12px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.15));
+  }
+
+  .step-item {
+    position: relative;
+    margin-bottom: 28px;
+    background: var(--white);
+    border-radius: 6px;
+    padding: 22px 26px;
+    box-shadow: 0 2px 12px rgba(10,22,40,0.07);
+    border-left: 1px solid var(--cream-dark);
+  }
+
+  .step-dot {
+    position: absolute;
+    right: -44px;
+    top: 22px;
+    width: 26px;
+    height: 26px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--navy);
+    box-shadow: var(--shadow-gold);
+  }
+
+  .step-item h4 {
+    font-family: 'Amiri', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .step-item p {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.85;
+  }
+
+  /* ─── TABLE ─── */
+  .table-wrapper {
+    overflow-x: auto;
+    margin: 28px 0;
+    border-radius: 8px;
+    box-shadow: var(--shadow-navy);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+  }
+
+  thead {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  }
+
+  thead th {
+    color: var(--gold-light);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 16px 20px;
+    text-align: right;
+    letter-spacing: 0.03em;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--cream-dark);
+    transition: background 0.15s;
+  }
+
+  tbody tr:hover { background: #f5f0e5; }
+  tbody tr:last-child { border-bottom: none; }
+
+  tbody td {
+    padding: 15px 20px;
+    font-size: 0.91rem;
+    color: var(--text-mid);
+    vertical-align: top;
+    line-height: 1.7;
+  }
+
+  tbody td:first-child {
+    font-weight: 700;
+    color: var(--navy);
+    border-left: 3px solid var(--gold);
+  }
+
+  /* ─── HIGHLIGHT BOX ─── */
+  .highlight-box {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3060 100%);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 36px 40px;
+    margin: 32px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .highlight-box::after {
+    content: '★';
+    position: absolute;
+    bottom: -20px;
+    left: 20px;
+    font-size: 8rem;
+    color: rgba(201,168,76,0.06);
+    pointer-events: none;
+  }
+
+  .highlight-box h3 {
+    font-family: 'Amiri', serif;
+    font-size: 1.35rem;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+  }
+
+  .highlight-box p {
+    font-size: 0.97rem;
+    color: rgba(255,255,255,0.82);
+    line-height: 1.9;
+  }
+
+  /* ─── REFERENCES ─── */
+  .references-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 640px) {
+    .references-grid { grid-template-columns: 1fr; }
+    .header-inner { grid-template-columns: 1fr; }
+    .header-seal { display: none; }
+  }
+
+  .ref-item {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    border-radius: 5px;
+    padding: 14px 18px;
+    font-size: 0.84rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+    border-right: 3px solid var(--gold);
+  }
+
+  .ref-item .ref-num {
+    font-weight: 800;
+    color: var(--navy);
+    font-size: 0.78rem;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* ─── KEYWORDS ─── */
+  .keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+  }
+
+  .kw-tag {
+    background: var(--navy);
+    color: var(--gold-light);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── COMPARISON TABLE ─── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  @media (max-width: 640px) {
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+
+  .compare-card {
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 14px rgba(10,22,40,0.08);
+  }
+
+  .compare-card .compare-head {
+    padding: 16px 22px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--white);
+  }
+
+  .compare-card:first-child .compare-head { background: var(--accent-red); }
+  .compare-card:last-child .compare-head { background: var(--accent-green); }
+
+  .compare-card .compare-body {
+    background: var(--white);
+    padding: 16px 22px;
+  }
+
+  .compare-card .compare-body li {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    margin-bottom: 8px;
+    padding-right: 14px;
+    position: relative;
+    line-height: 1.65;
+  }
+
+  .compare-card .compare-body li::before {
+    content: '←';
+    position: absolute;
+    right: 0;
+    color: var(--gold);
+    font-size: 0.75rem;
+    top: 3px;
+  }
+
+  /* ─── CONCLUSION ─── */
+  .conclusion-banner {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, #d4a640 100%);
+    border-radius: 8px;
+    padding: 40px 48px;
+    text-align: center;
+    margin-top: 56px;
+    box-shadow: var(--shadow-gold);
+  }
+
+  .conclusion-banner h2 {
+    font-family: 'Amiri', serif;
+    font-size: 1.6rem;
+    color: var(--navy);
+    margin-bottom: 16px;
+  }
+
+  .conclusion-banner p {
+    font-size: 1rem;
+    color: var(--navy-mid);
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.9;
+    font-family: 'Amiri', serif;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: linear-gradient(135deg, var(--navy) 0%, #06101f 100%);
+    color: var(--white);
+    padding: 0;
+    margin-top: 0;
+  }
+
+  .footer-main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 32px 32px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+  }
+
+  @media (max-width: 768px) {
+    .footer-main { grid-template-columns: 1fr; gap: 28px; }
+  }
+
+  .footer-brand h3 {
+    font-family: 'Amiri', serif;
+    font-size: 1.25rem;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+
+  .footer-brand .author-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .footer-brand .author-title {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .footer-divider-gold {
+    width: 48px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 16px;
+  }
+
+  .footer-brand .org-name {
+    font-size: 0.88rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .footer-col h4 {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li {
+    font-size: 0.84rem;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 10px;
+    padding-right: 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .footer-col ul li::before {
+    content: '◆';
+    position: absolute;
+    right: 0;
+    font-size: 0.4rem;
+    color: var(--gold);
+    top: 5px;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(201,168,76,0.18);
+    padding: 18px 32px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-bottom strong { color: rgba(255,255,255,0.65); }
+
+  /* ─── PRINT ─── */
+  @media print {
+    nav.toc-bar { display: none; }
+    header { print-color-adjust: exact; }
+    .stage-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HEADER ════════════════ -->
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="journal-badge">التنبؤ العكسي والسقوط المالي</div>
+      <h1>
+        التنبؤ العكسي <span>(Backcasting)</span><br>
+        أداةً استراتيجية للوقاية من السقوط المالي
+      </h1>
+      <p class="header-subtitle">
+        دراسة معمّقة في هندسة النجاة المالية: من رصد مؤشرات الفشل إلى بناء مسار الاستقرار
+      </p>
+      <div class="header-meta">
+        <span class="meta-chip">المنظومة الحديثة للإدارة المالية</span>
+        <span class="meta-chip">2025م | مجلة إدارة المال</span>
+        <span class="meta-chip">بحث تطبيقي  عن  التنبؤ  والفشل المالي</span>
+      </div>
+    </div>
+    <div class="header-seal">
+      <div class="seal-icon">📊</div>
+      <div class="seal-text">بحث<br>مالي<br>مهني</div>
+    </div>
+  </div>
+</header>
+
+<!-- ════════════════ TOC NAV ════════════════ -->
+<nav class="toc-bar">
+  <div class="toc-inner">
+    <a href="#abstract">الملخص</a>
+    <a href="#distress">السقوط المالي</a>
+    <a href="#backcasting">التنبؤ العكسي</a>
+    <a href="#comparison">المقارنة</a>
+    <a href="#tools">الأدوات والنماذج</a>
+    <a href="#rules">القواعد والقوانين</a>
+    <a href="#practice">التطبيق العملي</a>
+    <a href="#references">المراجع</a>
+  </div>
+</nav>
+
+<!-- ════════════════ MAIN ════════════════ -->
+<main>
+
+  <!-- ABSTRACT -->
+  <div class="abstract-box" id="abstract">
+    <div class="abstract-label">الملخص التنفيذي — Executive Summary</div>
+    <p>
+      يعالج هذا البحث إشكالية جوهرية تواجه المنشآت الحديثة: كيف يمكن التحول من الاستجابة التفاعلية للأزمات المالية إلى التخطيط الاستباقي المبني على الهدف؟ يُقدّم البحث مقاربة تكاملية بين مفهوم <strong>التنبؤ العكسي (Backcasting)</strong> بوصفه أداةً تخطيطية تبدأ من المستقبل المنشود وتعود إلى الحاضر، ومفهوم <strong>السقوط المالي (Financial Distress)</strong> بمراحله المتسلسلة ومؤشراته الإنذارية المبكرة. يُوفّر البحث إطاراً نظرياً محكماً وأدوات كمية موثوقة وقواعد تطبيقية قابلة للتنفيذ من قِبَل المهنيين والشباب العاملين في مجال الإدارة المالية.
+    </p>
+  </div>
+
+  <!-- KEYWORDS -->
+  <div class="keywords">
+    <span class="kw-tag">التنبؤ العكسي</span>
+    <span class="kw-tag">السقوط المالي</span>
+    <span class="kw-tag">Altman Z-Score</span>
+    <span class="kw-tag">إدارة المخاطر</span>
+    <span class="kw-tag">هندسة النجاة</span>
+    <span class="kw-tag">ARIMA</span>
+    <span class="kw-tag">إعادة الهيكلة</span>
+    <span class="kw-tag">التخطيط الاستراتيجي</span>
+    <span class="kw-tag">السيولة المالية</span>
+  </div>
+
+  <!-- ─── SECTION 1: FINANCIAL DISTRESS ─── -->
+  <section class="research-section" id="distress">
+    <div class="section-header">
+      <div class="section-number">١</div>
+      <div class="section-title-block">
+        <h2>السقوط المالي: التعريف، المراحل، والمؤشرات</h2>
+        <p>Financial Distress — Stages & Early Warning Indicators</p>
+      </div>
+    </div>
+
+    <p class="prose">
+      السقوط المالي ليس حدثاً مفاجئاً بل هو <strong>مسار تراكمي</strong> تمر به المنشأة عبر مراحل متدرجة قد تمتد لسنوات قبل أن يتجلى الإفلاس الرسمي. يُعرَّف السقوط المالي بأنه <strong>عجز المنشأة عن الوفاء بالتزاماتها المالية في مواعيد استحقاقها</strong> نتيجة اختلال في هيكلها التمويلي، وتراجع سيولتها، وتراكم خسائرها التشغيلية.
+    </p>
+
+    <div class="def-card">
+      <h4>
+        التعريف الإجرائي للسقوط المالي
+        <span class="tag">تعريف</span>
+      </h4>
+      <p>وفقاً لـ <em>Wruck (1990)</em> والأدبيات الحديثة، يُعدّ السقوط المالي حالةً تعجز فيها المنشأة عن توليد تدفقات نقدية كافية لتغطية خدمة الدين وكلف التشغيل، مما يدفعها إلى الإخلال بالشروط التعاقدية مع الدائنين أو إلى إعادة التفاوض على شروط الديون.</p>
+    </div>
+
+    <h3 style="font-family:'Amiri',serif; font-size:1.2rem; color:var(--navy); margin:28px 0 16px;">
+      أولاً: المراحل التسلسلية للسقوط المالي
+    </h3>
+
+    <div class="stages-grid">
+      <div class="stage-card">
+        <div class="stage-header">
+          <div class="stage-icon">🟡</div>
+          <div>
+            <div class="stage-label">المرحلة الأولى</div>
+            <h4>التعثر الخفي (Latent Distress)</h4>
+          </div>
+        </div>
+        <div class="stage-body">
+          <p>تراجع غير ملحوظ في معدلات العائد على الاستثمار (ROI) مع هزات في الكفاءة التشغيلية. المؤشر الخطر: انخفاض هامش الربح التشغيلي لأقل من متوسط القطاع.</p>
+        </div>
+      </div>
+
+      <div class="stage-card">
+        <div class="stage-header">
+          <div class="stage-icon">🟠</div>
+          <div>
+            <div class="stage-label">المرحلة الثانية</div>
+            <h4>العسر المالي الفني (Technical Insolvency)</h4>
+          </div>
+        </div>
+        <div class="stage-body">
+          <p>عجز مؤقت في السيولة يمنع سداد الالتزامات قصيرة الأجل رغم أن إجمالي الأصول قد يفوق إجمالي الخصوم. معدل السيولة الحالية ينخفض دون 1.0.</p>
+        </div>
+      </div>
+
+      <div class="stage-card">
+        <div class="stage-header">
+          <div class="stage-icon">🔴</div>
+          <div>
+            <div class="stage-label">المرحلة الثالثة</div>
+            <h4>الإفلاس الفعلي (Actual Bankruptcy)</h4>
+          </div>
+        </div>
+        <div class="stage-body">
+          <p>تضخم الديون لتتجاوز القيمة السوقية لإجمالي الأصول، ويصبح رأس المال العامل سالباً. تدخل المنشأة في إجراءات الإفلاس الرسمي أو التصفية.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Amiri',serif; font-size:1.2rem; color:var(--navy); margin:28px 0 16px;">
+      ثانياً: المؤشرات الإنذارية المبكرة للسقوط المالي
+    </h3>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>المؤشر المالي</th>
+            <th>مستوى الخطر</th>
+            <th>التفسير والدلالة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>نسبة السيولة الحالية (Current Ratio)</td>
+            <td>أقل من 1.0</td>
+            <td>عجز في تغطية الخصوم قصيرة الأجل بالأصول المتداولة</td>
+          </tr>
+          <tr>
+            <td>نسبة الدين إلى حقوق الملكية (D/E Ratio)</td>
+            <td>أعلى من 2.0</td>
+            <td>ارتفاع مخاطر الرفع المالي وصعوبة الاقتراض المستقبلي</td>
+          </tr>
+          <tr>
+            <td>نسبة تغطية الفوائد (ICR)</td>
+            <td>أقل من 1.5</td>
+            <td>إيرادات التشغيل لا تكفي لتغطية تكاليف الدين بأمان</td>
+          </tr>
+          <tr>
+            <td>التدفق النقدي التشغيلي (OCF)</td>
+            <td>سالب لفترتين متتاليتين</td>
+            <td>إشارة حمراء: المنشأة تستنزف احتياطياتها لتمويل العمليات</td>
+          </tr>
+          <tr>
+            <td>نسبة رأس المال العامل إلى الأصول (WC/TA)</td>
+            <td>سالب</td>
+            <td>الخصوم المتداولة تفوق الأصول المتداولة — أزمة سيولة حادة</td>
+          </tr>
+          <tr>
+            <td>معدل نمو الإيرادات</td>
+            <td>انخفاض 3 سنوات متتالية</td>
+            <td>تآكل الحصة السوقية وضعف التنافسية الهيكلية</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 2: BACKCASTING ─── -->
+  <section class="research-section" id="backcasting">
+    <div class="section-header">
+      <div class="section-number">٢</div>
+      <div class="section-title-block">
+        <h2>التنبؤ العكسي: المفهوم والتطبيق</h2>
+        <p>Backcasting — Concept, Theory & Application in Financial Planning</p>
+      </div>
+    </div>
+
+    <p class="prose">
+      صاغ مصطلح <strong>Backcasting</strong> عالم الطاقة <em>John Robinson</em> عام 1982 في سياق التخطيط للطاقة المستدامة، قبل أن يُطوّره <em>Robinson (1990)</em> ليُصبح منهجاً تخطيطياً شاملاً. الفكرة الجوهرية بسيطة لكنها ثورية: <strong>بدلاً من السؤال "أين سنكون؟"، نسأل "أين يجب أن نكون؟" ثم نبني الطريق عكسياً من الهدف إلى الحاضر.</strong>
+    </p>
+
+    <div class="def-card">
+      <h4>
+        التعريف الأكاديمي للتنبؤ العكسي
+        <span class="tag">تعريف</span>
+      </h4>
+      <p>التنبؤ العكسي هو منهجية تخطيطية تبدأ بتحديد مستقبل مرغوب ومحدد بوضوح، ثم تعمل بصورة تراجعية لتحديد السياسات والبرامج والأهداف الوسيطة اللازمة لبلوغ ذلك المستقبل، بصرف النظر عن الاتجاهات الراهنة (Robinson, 1982; Dreborg, 1996).</p>
+    </div>
+
+    <h3 style="font-family:'Amiri',serif; font-size:1.2rem; color:var(--navy); margin:28px 0 16px;">
+      خطوات تطبيق التنبؤ العكسي في الحماية من السقوط المالي
+    </h3>
+
+    <div class="steps-timeline">
+      <div class="step-item">
+        <div class="step-dot">١</div>
+        <h4>تحديد نقطة الأمان المالي المستهدفة (Financial Safe Harbor)</h4>
+        <p>وضع مستهدفات كمية صارمة تعكس وضعاً مالياً محصناً ضد الفشل. مثال: تحقيق نسبة سيولة حالية 2:1، وتخفيض نسبة الدين إلى الملكية لأقل من 40%، وتحقيق معدل تغطية فوائد يتجاوز 3.0 خلال 5 سنوات.</p>
+      </div>
+
+      <div class="step-item">
+        <div class="step-dot">٢</div>
+        <h4>التحليل التراجعي لتحديد المتطلبات الوسيطة</h4>
+        <p>التحرك زمنياً إلى الخلف من السنة الخامسة نحو الحاضر: لماذا تتحقق النسبة المستهدفة في العام الخامس؟ لأن الدين الرئيسي انخفض في العام الثالث. ولماذا انخفض الدين؟ لأن التدفق النقدي الحر ارتفع في العام الأول بفعل إعادة هيكلة التكاليف الثابتة.</p>
+      </div>
+
+      <div class="step-item">
+        <div class="step-dot">٣</div>
+        <h4>تقييم الفجوة الهيكلية الحالية (Gap Analysis)</h4>
+        <p>مقارنة الوضع المالي الراهن مع المتطلبات المكتشفة عبر التحليل التراجعي لتحديد الاختلالات الهيكلية الفورية التي تستوجب تدخلاً عاجلاً. تُرسَم خريطة الفجوة عبر مصفوفة المخاطر المالية.</p>
+      </div>
+
+      <div class="step-item">
+        <div class="step-dot">٤</div>
+        <h4>صياغة السياسات العلاجية بالأولوية الزمنية</h4>
+        <p>تحديد القرارات الفورية (0–12 شهراً): وقف التوسعات غير المدروسة، تسييل الأصول الراكدة، ضبط التكاليف الثابتة. ثم القرارات المتوسطة (1–3 سنوات): إعادة التفاوض مع الدائنين، تنويع مصادر الإيراد، رفع كفاءة رأس المال العامل.</p>
+      </div>
+
+      <div class="step-item">
+        <div class="step-dot">٥</div>
+        <h4>الرصد والمعايرة الدورية (Monitoring & Recalibration)</h4>
+        <p>مراجعة ربع سنوية للمؤشرات الكمية مقارنةً بالمسار المخطط. عند الانحراف، تُعاد خطوة التحليل التراجعي من الهدف الثابت وليس من الموضع المنحرف، للحفاظ على ثبات الهدف الاستراتيجي.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 3: COMPARISON ─── -->
+  <section class="research-section" id="comparison">
+    <div class="section-header">
+      <div class="section-number">٣</div>
+      <div class="section-title-block">
+        <h2>التنبؤ التقليدي مقابل التنبؤ العكسي</h2>
+        <p>Forecasting vs. Backcasting — A Comparative Analysis</p>
+      </div>
+    </div>
+
+    <p class="prose">
+      الفرق بين المنهجين ليس مجرد اتجاه زمني، بل هو <strong>فلسفة مغايرة في التعامل مع الغموض والمستقبل</strong>. التنبؤ التقليدي عُرضة لـ"مغالطة الإسقاط" حيث تُسقَط اتجاهات الماضي على المستقبل دون اعتبار للتحولات الهيكلية.
+    </p>
+
+    <div class="compare-grid">
+      <div class="compare-card">
+        <div class="compare-head">⚠️ التنبؤ التقليدي (Forecasting) — محدودياته</div>
+        <div class="compare-body">
+          <ul>
+            <li>يبدأ من البيانات التاريخية ويُسقطها مستقبلاً</li>
+            <li>يغفل المتغيرات الفجائية والتحولات الهيكلية</li>
+            <li>يُقيّد التفكير الإداري بـ"ما هو كائن"</li>
+            <li>يُقيّم الأداء مقارنةً بالاتجاه لا بالهدف الأمثل</li>
+            <li>يُفاقم السقوط المالي إذا كانت الاتجاهات سلبية</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="compare-card">
+        <div class="compare-head">✅ التنبؤ العكسي (Backcasting) — مزاياه</div>
+        <div class="compare-body">
+          <ul>
+            <li>يبدأ من الهدف المنشود ويعمل عكسياً نحو الحاضر</li>
+            <li>يُحرر التخطيط من قيود الاتجاهات الراهنة</li>
+            <li>يُمكّن تحديد الفجوات الهيكلية بدقة</li>
+            <li>يُتيح تصميم مسارات بديلة للوصول إلى الهدف</li>
+            <li>يُحوّل الإدارة من رد الفعل إلى الهندسة الاستراتيجية</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 4: TOOLS ─── -->
+  <section class="research-section" id="tools">
+    <div class="section-header">
+      <div class="section-number">٤</div>
+      <div class="section-title-block">
+        <h2>الأدوات الكمية والنماذج الإحصائية الداعمة</h2>
+        <p>Quantitative Tools & Statistical Models for Financial Distress Prediction</p>
+      </div>
+    </div>
+
+    <p class="prose">
+      تشتغل الأدوات الكمية جنباً إلى جنب مع التنبؤ العكسي لتوفير <strong>قاعدة بيانات موثوقة</strong> تُغذّي التحليل التراجعي وتُمكّن القياس الدقيق للفجوات.
+    </p>
+
+    <!-- ALTMAN Z-SCORE -->
+    <div class="def-card">
+      <h4>
+        نموذج ألتمان Z-Score (1968 — مُحدَّث 2000)
+        <span class="tag">نموذج كمي</span>
+      </h4>
+      <p>طوّر <em>Edward I. Altman</em> هذا النموذج لتوقع الإفلاس خلال 12-24 شهراً بنسبة دقة بلغت 95% في الدراسة الأصلية على الشركات الصناعية.</p>
+    </div>
+
+    <div class="formula-block">
+      <div class="formula-label">معادلة Altman Z-Score للشركات المُدرجة</div>
+      <div class="formula-eq">
+        Z = 1.2 × X₁ + 1.4 × X₂ + 3.3 × X₃ + 0.6 × X₄ + 1.0 × X₅
+      </div>
+      <div class="formula-vars">
+        X₁ = رأس المال العامل ÷ إجمالي الأصول | X₂ = الأرباح المحتجزة ÷ إجمالي الأصول<br>
+        X₃ = الربح قبل الفائدة والضريبة ÷ إجمالي الأصول | X₄ = القيمة السوقية للملكية ÷ القيمة الدفترية للخصوم<br>
+        X₅ = صافي المبيعات ÷ إجمالي الأصول
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>قيمة Z-Score</th>
+            <th>التفسير</th>
+            <th>التوصية الاستراتيجية</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Z > 2.99</td>
+            <td>🟢 المنشأة في منطقة الأمان</td>
+            <td>تعزيز المكاسب والتخطيط للتوسع المدروس</td>
+          </tr>
+          <tr>
+            <td>1.81 ≤ Z ≤ 2.99</td>
+            <td>🟡 المنطقة الرمادية (Grey Zone)</td>
+            <td>تطبيق فوري للتنبؤ العكسي وتحديد الفجوات</td>
+          </tr>
+          <tr>
+            <td>Z < 1.81</td>
+            <td>🔴 منطقة الخطر — احتمال إفلاس عالٍ</td>
+            <td>إعادة هيكلة عاجلة وتفعيل خطط الإنقاذ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ARIMA -->
+    <div class="def-card" style="margin-top:28px;">
+      <h4>
+        نماذج ARIMA للتنبؤ بالسلاسل الزمنية المالية
+        <span class="tag">نموذج إحصائي</span>
+      </h4>
+      <p>نموذج <em>Box-Jenkins ARIMA(p,d,q)</em> يُوظَّف في سياق التنبؤ العكسي لملء الفجوات في البيانات التاريخية وإعداد بيانات الخطوط الأساسية (Baselines) التي تُستخدم في قياس الفجوة بين الواقع والهدف المستقبلي. يُعدّ لازماً بخاصة للتنبؤ بالتدفقات النقدية والإيرادات الموسمية.</p>
+    </div>
+
+    <div class="formula-block" style="margin-top:16px;">
+      <div class="formula-label">صيغة ARIMA (p, d, q) المُختصرة</div>
+      <div class="formula-eq">
+        Δ<sup>d</sup>Yₜ = c + Σφᵢ Δ<sup>d</sup>Yₜ₋ᵢ + Σθⱼ εₜ₋ⱼ + εₜ
+      </div>
+      <div class="formula-vars">
+        p = رتبة الانحدار الذاتي | d = درجة التكامل (الفروق) | q = رتبة المتوسط المتحرك<br>
+        φᵢ = معاملات الانحدار الذاتي | θⱼ = معاملات المتوسط المتحرك | εₜ = حد الخطأ العشوائي
+      </div>
+    </div>
+
+    <!-- BACKTESTING -->
+    <div class="def-card" style="margin-top:28px;">
+      <h4>
+        الاختبار الأثري (Backtesting) — اختبار قابلية التنبؤ العكسي
+        <span class="tag">أداة تحقق</span>
+      </h4>
+      <p>قبل اعتماد خطة التنبؤ العكسي، تُختبر محاكاتها على بيانات الفترات التاريخية السابقة (5–10 سنوات). السؤال: "لو طُبّقت هذه الخطة قبل 5 سنوات، هل كانت ستُوصلنا إلى الهدف المستهدف اليوم؟" معدل دقة قبول مقبول: ≥ 75%. الأخطاء المكتشفة في الـ Backtesting توجّه إعادة معايرة المعاملات.</p>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 5: RULES & LAWS ─── -->
+  <section class="research-section" id="rules">
+    <div class="section-header">
+      <div class="section-number">٥</div>
+      <div class="section-title-block">
+        <h2>القواعد المالية المبتكرة ومبادئ الوقاية</h2>
+        <p>Innovative Financial Rules & Preventive Principles</p>
+      </div>
+    </div>
+
+    <p class="prose">
+      من استقراء الأدبيات المالية والتجارب التطبيقية، يُقدّم هذا البحث مجموعة من <strong>القواعد والقوانين المالية المبتكرة</strong> المصاغة خصيصاً لربط مفهوم التنبؤ العكسي بالوقاية من السقوط المالي:
+    </p>
+
+    <div class="law-box">
+      <div class="law-title">القانون الأول: قانون الهدف الثابت (Fixed Target Law)</div>
+      <p>في التنبؤ العكسي، يظل الهدف المالي المستقبلي ثابتاً بينما تتغير المسارات. كلما وقع انحراف عن المسار، أعدنا رسم الطريق من الهدف الثابت لا من نقطة الانحراف. الصيغة: <strong>المسار(t) = ƒ(الهدف الثابت، الموارد المتاحة(t))</strong></p>
+    </div>
+
+    <div class="law-box">
+      <div class="law-title">القانون الثاني: قانون الهامش الاحتياطي الثلاثي (Triple Buffer Rule)</div>
+      <p>لكل نسبة مالية مستهدفة، احتفظ بهامش احتياطي مزدوج: هامش السلامة (10% فوق الحد الأدنى الصناعي) + هامش التذبذب (±15% من الهدف المركزي) + احتياطي الطوارئ (3–6 أشهر من المصروفات التشغيلية سائلة). المعادلة: <strong>الهدف الفعلي = الهدف الأدنى × 1.1 × 1.15</strong></p>
+    </div>
+
+    <div class="law-box">
+      <div class="law-title">القانون الثالث: مبدأ التدرج الزمني للقرارات (Temporal Layering Principle)</div>
+      <p>تُصنَّف قرارات التنبؤ العكسي في ثلاث طبقات زمنية: <br>• <strong>الطبقة الفورية (0–12 شهراً)</strong>: قرارات السيولة والبقاء. <br>• <strong>الطبقة المتوسطة (1–3 سنوات)</strong>: قرارات الهيكل وإعادة الهيكلة. <br>• <strong>الطبقة الاستراتيجية (3–7 سنوات)</strong>: قرارات النمو المستدام.</p>
+    </div>
+
+    <div class="law-box">
+      <div class="law-title">القانون الرابع: قاعدة التدفق النقدي الأول (Cash Flow Primacy Rule)</div>
+      <p>في أي خطة تنبؤ عكسي للخروج من الضائقة المالية، يحتل التدفق النقدي التشغيلي الإيجابي الأولوية القصوى على حساب الربحية المحاسبية. <strong>شركة رابحة محاسبياً ومفلسة نقدياً = شركة ميتة.</strong> المبدأ: صحة التدفق النقدي تسبق صحة الأرباح.</p>
+    </div>
+
+    <div class="law-box">
+      <div class="law-title">القانون الخامس: مبدأ تناسب الأفق الزمني مع حدة الضائقة (Distress-Horizon Proportionality)</div>
+      <p>كلما كانت الضائقة المالية حادة، قُصِّر أفق التنبؤ العكسي وزيدت كثافة المعايرة. المعادلة التوجيهية: <strong>مدة دورة المراجعة (بالأشهر) = 12 ÷ مؤشر حدة الضائقة (1–4)</strong>. منشأة في ضائقة حادة (مؤشر 4): مراجعة كل 3 أشهر.</p>
+    </div>
+
+    <div class="law-box">
+      <div class="law-title">القانون السادس: قاعدة تقاطع المسارين (Convergence Rule)</div>
+      <p>تُعدّ الخطة المالية ناضجة وجاهزة للتنفيذ فقط حين يتقاطع <strong>مسار التنبؤ العكسي</strong> (من الهدف نحو الحاضر) مع <strong>مسار التنبؤ الأمامي</strong> (من الواقع نحو المستقبل) في نقطة زمنية واحدة ضمن أفق الخطة. غياب هذا التقاطع يعني وجود فجوة هيكلية غير معالجة.</p>
+    </div>
+  </section>
+
+  <!-- ─── SECTION 6: PRACTICE ─── -->
+  <section class="research-section" id="practice">
+    <div class="section-header">
+      <div class="section-number">٦</div>
+      <div class="section-title-block">
+        <h2>دليل التطبيق العملي للمهنيين والشباب</h2>
+        <p>Practical Guide — For Finance Professionals & Young Practitioners</p>
+      </div>
+    </div>
+
+    <p class="prose">
+      يُقدّم هذا الدليل خارطة طريق عملية يمكن تطبيقها مباشرةً في بيئات العمل المالية، مُصمَّمة بحيث تُمكّن حتى المهنيين في بداية مسارهم من تطبيق مبادئ التنبؤ العكسي بفاعلية.
+    </p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>الأداة / النموذج</th>
+            <th>آلية العمل</th>
+            <th>توقيت الاستخدام</th>
+            <th>مستوى الخبرة المطلوب</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Altman Z-Score</td>
+            <td>تقييم احتمالية الإفلاس كمياً عبر 5 نسب مالية مدمجة</td>
+            <td>ربع سنوي — لكل منشأة في المنطقة الرمادية أو الحمراء</td>
+            <td>🟢 مبتدئ (متاح بـ Excel)</td>
+          </tr>
+          <tr>
+            <td>تحليل الفجوة (Gap Analysis)</td>
+            <td>مقارنة الوضع الحالي بالمستهدفات المستخرجة من التنبؤ العكسي</td>
+            <td>عند بدء خطة التنبؤ العكسي وعند كل مراجعة</td>
+            <td>🟢 مبتدئ</td>
+          </tr>
+          <tr>
+            <td>مصفوفة المخاطر المالية</td>
+            <td>ترتيب المخاطر وفق الاحتمالية × الأثر لتحديد أولويات العلاج</td>
+            <td>عند صياغة السياسات العلاجية في الخطوة الرابعة</td>
+            <td>🟡 متوسط</td>
+          </tr>
+          <tr>
+            <td>نموذج ARIMA</td>
+            <td>تنبؤ بالتدفقات النقدية والإيرادات لبناء خطوط الأساس</td>
+            <td>عند إعداد السيناريوهات المالية متوسطة المدى</td>
+            <td>🔴 متقدم (يتطلب إتقان R أو Python)</td>
+          </tr>
+          <tr>
+            <td>لوحة المؤشرات (KPI Dashboard)</td>
+            <td>رصد مؤشرات السقوط المالي في الوقت الفعلي مقارنةً بأهداف التنبؤ العكسي</td>
+            <td>بصفة مستمرة — أداة الإدارة اليومية</td>
+            <td>🟢 مبتدئ</td>
+          </tr>
+          <tr>
+            <td>تحليل السيناريوهات (Scenario Analysis)</td>
+            <td>اختبار خطط التنبؤ العكسي تحت ظروف اقتصادية مختلفة (متفائل، معتدل، متشائم)</td>
+            <td>عند مراجعة الخطة الاستراتيجية السنوية</td>
+            <td>🟡 متوسط</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="highlight-box">
+      <h3>⚡ نقاط حاسمة للشباب العاملين في إدارة المال</h3>
+      <p>
+        ١. <strong>السيولة فوق الربحية:</strong> في حالات الضائقة المالية، أعطِ أولويةً مطلقة للتدفق النقدي قبل الأرباح المحاسبية. شركة ذات أرباح دفترية وعجز نقدي هي شركة على حافة الإفلاس. ٢. <strong>الهدف نجم ثابت:</strong> عند الانحراف عن المسار، لا تُعدّل الهدف — بل أعد رسم المسار من الهدف. ٣. <strong>الأرقام تسبق الحدس:</strong> احسب Z-Score قبل أي قرار توسعي. ٤. <strong>الإنذار المبكر يُنقذ:</strong> كل سنة تتأخر فيها معالجة مؤشر خطر تُضاعف تكلفة العلاج تقريباً.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── REFERENCES ─── -->
+  <section class="research-section" id="references">
+    <div class="section-header">
+      <div class="section-number">٧</div>
+      <div class="section-title-block">
+        <h2>المراجع والمصادر العلمية</h2>
+        <p>References & Academic Sources</p>
+      </div>
+    </div>
+
+    <div class="references-grid">
+      <div class="ref-item">
+        <span class="ref-num">[1] Altman, E.I. (1968)</span>
+        Financial Ratios, Discriminant Analysis and the Prediction of Corporate Bankruptcy. <em>Journal of Finance, 23(4), 589–609.</em>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[2] Robinson, J.B. (1982)</span>
+        Energy Backcasting: A Proposed Method of Policy Analysis. <em>Energy Policy, 10(4), 337–344.</em>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[3] Dreborg, K.H. (1996)</span>
+        Essence of Backcasting. <em>Futures, 28(9), 813–828.</em>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[4] Wruck, K.H. (1990)</span>
+        Financial Distress, Reorganization, and Organizational Efficiency. <em>Journal of Financial Economics, 27(2), 419–444.</em>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[5] Box, G.E.P. & Jenkins, G.M. (1970)</span>
+        Time Series Analysis: Forecasting and Control. Holden-Day, San Francisco. (ARIMA Models)
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[6] Altman, E.I. & Hotchkiss, E. (2006)</span>
+        Corporate Financial Distress and Bankruptcy, 3rd Ed. <em>John Wiley & Sons.</em>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[7] Beaver, W.H. (1966)</span>
+        Financial Ratios as Predictors of Failure. <em>Journal of Accounting Research, 4, 71–111.</em>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[8] Damodaran, A. (2012)</span>
+        Investment Valuation: Tools and Techniques for Determining the Value of Any Asset. <em>Wiley Finance.</em>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[9] Ohlson, J.A. (1980)</span>
+        Financial Ratios and the Probabilistic Prediction of Bankruptcy. <em>Journal of Accounting Research, 18(1), 109–131.</em>
+      </div>
+      <div class="ref-item">
+        <span class="ref-num">[10] Ross, Westerfield & Jordan (2019)</span>
+        Fundamentals of Corporate Finance, 12th Ed. <em>McGraw-Hill Education.</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCLUSION BANNER -->
+  <div class="conclusion-banner">
+    <h2>الخلاصة الاستراتيجية</h2>
+    <p>
+      التنبؤ العكسي والسقوط المالي ليسا مفهومين متعارضين — بل هما وجهان لعملة واحدة: <strong>الأول يُحدّد المشكلة بدقة، والثاني يرسم طريق الخروج منها.</strong>
+      المنشأة التي تُدمج مؤشرات السقوط المبكرة في خطة تنبؤ عكسي ذات هدف ثابت تمتلك ميزةً تنافسية حقيقية: القدرة على <strong>هندسة نجاتها الاستراتيجية</strong> بدلاً من الانتظار في مواجهة الانهيار.
+    </p>
+  </div>
+
+</main>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <h3>المنظومة الحديثة للإدارة المالية</h3>
+      <div class="footer-divider-gold"></div>
+      <div class="author-name">عبد الفتاح قشطي</div>
+      <div class="author-title">
+        مطور نظم ورقابة مالية<br>
+        
+      </div>
+      <div class="org-name">◆ المنظومة الحديثة للإدارة المالية</div>
+    </div>
+
+    <div class="footer-col">
+      <h4>محاور البحث</h4>
+      <ul>
+        <li>السقوط المالي ومراحله</li>
+        <li>التنبؤ العكسي التطبيقي</li>
+        <li>نماذج Altman & ARIMA</li>
+        <li>القواعد المالية المبتكرة</li>
+        <li>دليل المهنيين الشباب</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>للاستفادة والتعلم</h4>
+      <ul>
+        <li>احسب Z-Score لشركتك شهرياً</li>
+        <li>راجع مؤشرات السيولة ربعياً</li>
+        <li>ابنِ خطة تنبؤ عكسي 5 سنوات</li>
+        <li>درّب فريقك على قراءة البيانات</li>
+        <li>اعتمد لوحة KPI يومياً</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    جميع الحقوق محفوظة © 2025 — <strong>عبد الفتاح قشطي | المنظومة الحديثة للإدارة المالية</strong> 
+</footer>
+
+</body>
+</html>
